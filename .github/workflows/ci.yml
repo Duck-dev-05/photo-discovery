@@ -1,4 +1,4 @@
-name: Cross-Platform CI (Windows, macOS, Linux)
+  name: Cross-Platform CI (Windows, macOS, Linux)
 
 on:
   push:
