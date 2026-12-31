@@ -1,0 +1,4 @@
+# Ignore bundled C/C++ third-party sources and CMake-fetched dependencies
+# so `tauri dev` does not enter a rebuild loop when build.rs fetches turbojpeg.
+third_party/
+target/

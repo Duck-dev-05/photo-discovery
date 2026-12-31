@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="pd-bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+    <linearGradient id="pd-sheen" x1="96" y1="24" x2="340" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="pd-peak-back" x1="256" y1="240" x2="380" y2="368" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="pd-peak-front" x1="140" y1="220" x2="290" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0E7FF" />
+    </linearGradient>
+    <filter id="pd-shadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.26" />
+    </filter>
+  </defs>
+
+  <!-- Squircle App Icon Surface -->
+  <rect x="20" y="20" width="472" height="472" rx="116" fill="url(#pd-bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="116" fill="url(#pd-sheen)" />
+  <rect x="23" y="23" width="466" height="466" rx="113" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="6" />
+
+  <!-- Subtle Viewfinder / Discovery Corner Brackets -->
+  <g stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 154V118C96 105.85 105.85 96 118 96H154" />
+    <path d="M416 154V118C416 105.85 406.15 96 394 96H358" />
+    <path d="M96 358V394C96 406.15 105.85 416 118 416H154" />
+    <path d="M416 358V394C416 406.15 406.15 416 394 416H358" />
+  </g>
+
+  <!-- Photo Frame Emblem -->
+  <g filter="url(#pd-shadow)">
+    <rect x="130" y="142" width="252" height="228" rx="34" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="16" />
+
+    <!-- Sun / Lens Aperture Dot -->
+    <circle cx="204" cy="212" r="24" fill="#FFFFFF" />
+
+    <!-- Secondary Mountain Peak -->
+    <path
+      d="M236 354L308 262C314 254.4 325.6 254.8 331 262.8L374 326V336C374 345.94 365.94 354 356 354H236Z"
+      fill="url(#pd-peak-back)"
+    />
+
+    <!-- Primary Mountain Peak -->
+    <path
+      d="M138 336V322L204 248C210.4 240.8 221.6 240.8 228 248L318 354H156C146.06 354 138 345.94 138 336Z"
+      fill="url(#pd-peak-front)"
+    />
+  </g>
+
+  <!-- Discovery Sparkle Accent (Top Right) -->
+  <path
+    d="M372 104L379.5 126.5L402 134L379.5 141.5L372 164L364.5 141.5L342 134L364.5 126.5L372 104Z"
+    fill="#FDE68A"
+  />
+</svg>
