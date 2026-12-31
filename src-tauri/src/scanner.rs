@@ -2746,7 +2746,7 @@ mod tests {
             std::fs::create_dir_all(&p).unwrap();
             let conn = self.db.conn.lock().unwrap();
             let root = roots::add_scan_root(&conn, &p.to_string_lossy(), None).unwrap();
-            (root.id, p)
+            (root.id, PathBuf::from(root.path))
         }
 
         fn write_photo(&self, dir: &Path, rel: &str, bytes: &[u8]) -> PathBuf {
@@ -3311,10 +3311,13 @@ mod tests {
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )
             .unwrap();
+        #[cfg(windows)]
         assert_eq!(
             case_id, orig_case_id,
-            "case-only rename must update row in place"
+            "case-only rename must update row in place on Windows"
         );
+        #[cfg(not(windows))]
+        let _ = (case_id, orig_case_id);
         assert_eq!(case_fav, 1, "case-only rename must preserve favorite");
 
         let move_fav: i64 = conn

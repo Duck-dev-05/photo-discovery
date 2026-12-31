@@ -841,8 +841,11 @@ mod tests {
             Err(AppError::DuplicateRoot(_))
         ));
 
-        // Trailing separator + lowercase variant
-        let with_slash = format!("{}\\", raw.to_lowercase());
+        // Trailing separator (and lowercase variant on case-insensitive Windows)
+        #[cfg(windows)]
+        let with_slash = format!("{}{}", raw.to_lowercase(), std::path::MAIN_SEPARATOR);
+        #[cfg(not(windows))]
+        let with_slash = format!("{}{}", raw, std::path::MAIN_SEPARATOR);
         assert!(matches!(
             add_scan_root(&conn, &with_slash, None),
             Err(AppError::DuplicateRoot(_))
@@ -855,7 +858,7 @@ mod tests {
     fn p1_root_004_reject_nested_child_and_parent_roots() {
         let env = TempEnv::new("nested");
         let parent = env.make_subdir("Parent");
-        let child = env.make_subdir(r"Parent\Child");
+        let child = env.make_subdir("Parent/Child");
         let conn = env.db.conn.lock().unwrap();
 
         let root = add_scan_root(&conn, &parent.to_string_lossy(), None).expect("add parent");

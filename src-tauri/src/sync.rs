@@ -1255,19 +1255,20 @@ mod tests {
 
     #[test]
     fn stage4_dirty_paths_deduplicate_and_overflow_to_full_root() {
+        let album = PathBuf::from("Photos").join("Album");
         let mut slot = Some(Vec::new());
-        merge_dirty_path(&mut slot, PathBuf::from(r"D:\Photos\Album\sub\a.jpg"));
-        merge_dirty_path(&mut slot, PathBuf::from(r"D:\Photos\Album"));
-        merge_dirty_path(&mut slot, PathBuf::from(r"D:\Photos\Album\other.jpg"));
+        merge_dirty_path(&mut slot, album.join("sub").join("a.jpg"));
+        merge_dirty_path(&mut slot, album.clone());
+        merge_dirty_path(&mut slot, album.join("other.jpg"));
 
-        // Parent `D:\Photos\Album` subsumes both children
+        // Parent `Photos/Album` subsumes both children
         let list = slot.as_ref().expect("should still be targeted");
         assert_eq!(list.len(), 1);
-        assert_eq!(list[0], PathBuf::from(r"D:\Photos\Album"));
+        assert_eq!(list[0], album);
 
         // Pushing > MAX_DIRTY_PATHS_PER_ROOT distinct dirs overflows safely to None (FullRoot)
         for i in 0..=MAX_DIRTY_PATHS_PER_ROOT {
-            merge_dirty_path(&mut slot, PathBuf::from(format!(r"D:\Photos\Dir_{}", i)));
+            merge_dirty_path(&mut slot, PathBuf::from("Photos").join(format!("Dir_{}", i)));
         }
         assert!(
             slot.is_none(),

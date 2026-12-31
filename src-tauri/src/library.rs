@@ -3291,7 +3291,10 @@ mod tests {
         let root_path: String = conn
             .query_row("SELECT path FROM scan_roots LIMIT 1", [], |r| r.get(0))
             .unwrap();
-        let old_path = format!("{}\\orig.jpg", root_path);
+        let old_path = std::path::Path::new(&root_path)
+            .join("orig.jpg")
+            .to_string_lossy()
+            .into_owned();
         conn.execute(
             "INSERT INTO photos (folder_id, path, path_key, file_name, extension, size_bytes, favorite, metadata_status, metadata_json)
              VALUES (?1, ?2, ?3, 'orig.jpg', 'jpg', 4096, 1, 'complete', '{\"extractionStatus\":\"complete\"}')",
@@ -3304,8 +3307,15 @@ mod tests {
         .unwrap();
         let photo_id = conn.last_insert_rowid();
 
-        let new_sub = format!("{}\\NewAlbum\\Day1", root_path);
-        let new_path = format!("{}\\orig.jpg", new_sub);
+        let new_sub = std::path::Path::new(&root_path)
+            .join("NewAlbum")
+            .join("Day1")
+            .to_string_lossy()
+            .into_owned();
+        let new_path = std::path::Path::new(&new_sub)
+            .join("orig.jpg")
+            .to_string_lossy()
+            .into_owned();
         let pruned = apply_moved_photo_in_db(
             &mut conn,
             photo_id,

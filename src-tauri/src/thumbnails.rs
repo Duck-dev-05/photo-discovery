@@ -1543,13 +1543,19 @@ mod tests {
     #[test]
     fn h4_evict_thumbnail_cache_respects_budget_and_keeps_newest() {
         let env = TempThumbEnv::new("lru_evict");
-        // Write 5 files of 1,000 bytes each with increasing mtimes
+        // Write 5 files of 1,000 bytes each with strictly increasing deterministic mtimes
+        let base_time = std::time::SystemTime::now() - std::time::Duration::from_secs(120);
         let mut files = Vec::new();
         for i in 0..5 {
             let p = env.cache.join(format!("v2_hash_{:02}_100.jpg", i));
             std::fs::write(&p, vec![b'x'; 1_000]).unwrap();
-            // Sleep slightly so filesystem mtimes are strictly ordered
-            std::thread::sleep(std::time::Duration::from_millis(25));
+            let mtime = base_time + std::time::Duration::from_secs((i as u64) * 10);
+            std::fs::File::options()
+                .write(true)
+                .open(&p)
+                .unwrap()
+                .set_modified(mtime)
+                .unwrap();
             files.push(p);
         }
 
